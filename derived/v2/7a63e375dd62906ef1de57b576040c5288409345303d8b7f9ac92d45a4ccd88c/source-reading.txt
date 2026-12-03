@@ -1,0 +1,414 @@
+                   Shannon’s circle-vertex conjecture and the
+                    Markey–Pfoertner seed-growth relation:
+                         an expanding-hexagon proof
+                          Haobo Ma                               Wenlin Zhang
+                 ChronoAI Pte Ltd, Singapore            National University of Singapore
+                                                         ChronoAI Pte Ltd, Singapore
+
+                                          16 November 2026
+
+
+                                                Abstract
+         We prove Shannon’s three conjectured circle-vertex formulas in OEIS A374338, FORMULA
+     (revision 4, 5 July 2024; retained in revision 21), by identifying circle intersections with two-
+     neighbor growth on the triangular lattice [1]. The vertex count after n ≥ 1 steps is (3n2 +
+     5n + cr )/3, where r = n mod 3 and (c0 , c1 , c2 ) = (0, 4, 2). A strip-clipped hexagon describes
+     every collinear seed length, and becomes an unclipped hexagon at the sharp threshold n ≥
+     max(2, m − 3) for m seeds and n ≥ 2. Its counts prove the three- and four-seed formulas
+     recorded by Markey and the conjectured ﬁve-seed diﬀerence relation observed by Pfoertner
+     and recorded by Markey. Corollaries give the periodic second diﬀerences and the precise series
+     identities linking Barker’s circle-addition and petal generating functions.
+
+
+1    The counts and their interpretation
+Let a 6= b be points in the Euclidean plane, and put R = |a − b|. Starting from V0 = {a, b}, retain
+all points and set
+
+                  Vn+1 = Vn ∪ {p : |p − u| = |p − v| = R for distinct u, v ∈ Vn }.
+
+Thus a(n) = |Vn | counts all retained points, not just the points newly added: a(0) = 2, a(1) = 4,
+and a(2) = 8. This is the convention of the tabulated sequence in Shannon’s entry [1, NAME,
+DATA, FORMULA].
+   For lattice growth, use axial coordinates (x, y) ∈ Z2 and the six directions
+
+                         D = {(1, 0), (0, 1), (−1, 1), (−1, 0), (0, −1), (1, −1)}.
+
+For integers m ≥ 2, let Sm (0) = {(j, 0) : 0 ≤ j < m}, and obtain Sm (n + 1) by retaining Sm (n)
+and adjoining each site with at least two distinct neighbors in Sm (n). Write sm (n) = |Sm (n)|. For
+m = 2, 3, 4, 5 these are the constructions in [1, 2, 3, 4]. The use of at least two is essential: the
+exactly-two rule in A338097 describes a diﬀerent process [8].
+
+Theorem 1. For every pair of distinct starting points, a(n) = s2 (n) for all n ≥ 0. For n ≥ 1,
+
+                                3n2 + 5n + cn mod 3
+                       a(n) =                       ,       (c0 , c1 , c2 ) = (0, 4, 2).                 (1)
+                                        3
+
+                                                    1
+For n ≥ 0 the three- and four-seed counts are
+                                                   {
+                                           2         1,   n > 0 and 3 | n,
+                               s3 (n) = n + 3n +                                                   (2)
+                                                     3,   otherwise,
+                                          3n2 + 13n + 12 + 2(n mod 3)
+                               s4 (n) =                               .                            (3)
+                                                       3
+The ﬁve-seed count has s5 (0) = 5, s5 (1) = 13, and, for n ≥ 2,
+                              3n2 + 17n + 25 − 2((n − 1) mod 3)
+                   s5 (n) =                                     = a(n) + 4n + 7.                   (4)
+                                              3
+    Shannon explicitly labelled (1) conjectured in 2024. Markey recorded (2)–(4) in October 2026;
+the entry history identiﬁes Pfoertner’s observation behind the last equality in (4) [5, 4–5 October
+2026 discussion]. Irvine recorded generating functions for the three-, four-, and ﬁve-seed sequences
+in October 2026 [2, 3, 4]. Earlier, Barker recorded a generating function for the circle-addition
+sequence A264788 in December 2015 [6]. These algebraic formulas are credited separately from
+the geometric identiﬁcation and the all-step shape proof below. The common mechanism is a
+congruence-ﬁltered expanding hexagon. Retaining a horizontal reachability strip extends that de-
+scription from the four named sequences to every seed length; counting it gives the formulas and
+the stabilization time. The zero-index exception in the three-seed formula incorporates Xausa’s
+correction of 10 October 2026 [13]. Neder’s earlier periodic-diagram argument for A136289 starts
+with three mutually touching pennies and counts new additions [14]; this is a related predecessor,
+not the collinear-seed total enumerated here.
+
+
+2    Circle intersections stay in the triangular lattice
+                                                                                    √
+Identify the plane with C by a similarity carrying a to 0 and b to 1. Put ω = (1 + i 3)/2 and
+Λ = {x + yω : (x, y) ∈ Z2 }. Its squared norm is Q(x, y) = x2 + xy + y 2 .
+Lemma 2. If distinct u, v ∈ Λ have intersecting unit circles, all their intersection points belong to
+Λ and are unit neighbors of both centers. Consequently Vn is the image of S2 (n) under the initial
+similarity for every n.
+Proof. Translate u to 0 and write v = x + yω. Intersection implies 0 < Q(x, y) ≤ 4. The identity
+4Q(x, y) = (2x + y)2 + 3y 2 restricts y to −2 ≤ y ≤ 2. For y = 0, 1, 2 the possible x are respectively
+{−2, −1, 1, 2}, {−2, −1, 0, 1}, and {−2, −1, 0}; the negative-y cases follow by negating both coor-
+dinates. These are the six rotations of 1, the six rotations of 1 + ω, and the six rotations of 2, with
+squared norms 1, 3, and 4. Rotations by multiples of π/3 preserve Λ. For centers 0, 1 the intersec-
+tions are ω, ω; for centers 0, 1 + ω they are 1, ω; for centers 0, 2 there is the single tangency point
+1. These lists follow by subtracting the two circle equations and substituting in the ﬁrst. Every
+listed point is in Λ. The integral solutions of Q = 1 are exactly the six directions D. Thus a site
+is added by the circle rule precisely when it has two distinct occupied lattice neighbors. Induction
+proves the last assertion.
+
+
+3    A common expanding hexagon
+For integers A, L deﬁne
+
+                    HA,L = {(u, v) ∈ Z2 : 0 ≤ u, v ≤ L,      A ≤ u + v ≤ 2L − A}.
+
+                                                    2
+The linear map T (x, y) = (x − y, x + 2y) sends D to
+
+                       M = {(1, 1), (−1, 2), (2, −1), (−1, −1), (1, −2), (−2, 1)}
+
+and has image Γ = {(u, v) ∈ Z2 : u ≡ v (mod 3)}. Its inverse on Γ is ((2u + v)/3, (v − u)/3).
+
+Lemma 3. Suppose A ≥ 3 and L ≥ A + 2. For p = (u, v) ∈ Z2 ,
+
+      p + (1, 1) ∈ HA+1,L+2     ⇐⇒      p ∈ HA,L or p + d, p + e ∈ HA,L for distinct d, e ∈ M.
+
+Proof. The left side is equivalent to
+
+                       −1 ≤ u, v ≤ L + 1,        A − 1 ≤ u + v ≤ 2L − A + 1.                       (5)
+
+Old sites satisfy these bounds. If two distinct neighbors belong to HA,L , each of the bounds follows
+from the list M : only one move has ﬁrst coordinate 2, only one has ﬁrst coordinate −2, and likewise
+for the second coordinate; only one has coordinate sum 2, and only one has coordinate sum −2.
+Thus two distinct moves cannot violate any bound in (5).
+    Conversely, assume (5) and p ∈ / HA,L . Use the ﬁrst applicable row of the following table. In the
+last two columns the ﬁrst pair is used under the stated condition, and the second pair otherwise.
+Each pair gives d, e ∈ M with p + d, p + e ∈ HA,L .
+
+               Boundary             Condition          First pair          Second pair
+               u+v =A−1             u≥1                (1, 1), (−1, 2)     (1, 1), (2, −1)
+               u + v = 2L − A + 1   u≤L−1              (−1, −1), (1, −2)   (−1, −1), (−2, 1)
+               u = −1               v ≤A+1             (2, −1), (1, 1)     (2, −1), (1, −2)
+               u=L+1                L−v ≤A+1           (−2, 1), (−1, −1)   (−2, 1), (−1, 2)
+               v = −1               u≤A+1              (−1, 2), (1, 1)     (−1, 2), (−2, 1)
+               v =L+1               L−u≤A+1            (1, −2), (−1, −1)   (1, −2), (2, −1)
+
+Here is an explicit check of the ﬁrst row. If u ≥ 1, then v = A−1−u ≥ −1 gives u ≤ A ≤ L−2. The
+shifted ﬁrst coordinates u + 1, u − 1 and second coordinates v + 1, v + 2 lie in [0, L]; their sums are
+A+1, A, both at most 2L−A since L ≥ A+2. If u ≤ 0, the same bounds hold for (1, 1), (2, −1), using
+−1 ≤ u ≤ 0 and A−1 ≤ v ≤ A. The second row is the reﬂection (u, v) 7→ (L−u, L−v) of this check.
+For the third row the two diagonal boundaries have already been excluded, so A + 1 ≤ v ≤ L + 1.
+If v ≤ A + 1, take v = A + 1 and the indicated pair. Otherwise A + 2 ≤ v ≤ L + 1, and the second
+pair has ﬁrst coordinates 1, 0, second coordinates v − 1, v − 2, and sums v, v − 2, all within the old
+bounds. The fourth row follows by reﬂection, and the last two by swapping coordinates. If none of
+the six boundaries occurs, the integer inequalities put p in HA,L , a contradiction.
+
+Theorem 4. For every m ≥ 2 and n ≥ 2, put L = m − 1 + 2n. Then
+
+                     T (Sm (n)) + (n, n) = Hn+1,L ∩ Γ ∩ {(u, v) : |v − u| ≤ 3n}.                   (6)
+
+For n ≥ 2 the strip can be omitted exactly when n ≥ m − 3.
+
+Proof. At step one the occupied rows are y = −1, 1 ≤ x ≤ m − 1; y = 0, 0 ≤ x ≤ m − 1; and y = 1,
+0 ≤ x ≤ m − 2. Taking two-neighbor growth once more gives the following complete rows:
+
+                     y     −2       −1        0          1           2
+                     x [2, m − 1] [0, m] [0, m − 1] [−1, m − 1] [0, m − 3].
+
+
+                                                   3
+Intervals here contain integers, and an interval with lower endpoint larger than upper endpoint is
+empty. On row y = −2, the only possible neighbors are (x, −1), (x − 1, −1), so both are occupied
+exactly when 2 ≤ x ≤ m − 1. On row y = 2 the corresponding pair (x, 1), (x + 1, 1) gives
+0 ≤ x ≤ m − 3. Row y = −1 acquires exactly the endpoints x = 0, m of the displayed interval: each
+has an occupied horizontal neighbor and an occupied neighbor on row zero; farther sites have at
+most one occupied neighbor. The reﬂection (x, y) 7→ (x + y, −y) gives row y = 1. Row zero retains
+its old interval; the two next exterior sites each have just one occupied neighbor, and all farther
+sites have none. No row with |y| > 2 can have an occupied neighbor at step one. On the right of
+(6) at n = 2, the strip gives |y| ≤ 2. Substituting u = x − y + 2, v = x + 2y + 2 gives exactly the
+ﬁve displayed intervals. This proves the base case for every m ≥ 2.
+    For the induction put A = n + 1 and let p = (u, v) be the coordinates before the translation by
+(1, 1) at the next step. The old hexagon is HA,L . Since n + 1 ≥ 3 and m − 1 + 2n ≥ (n + 1) + 2,
+Lemma 3 applies. Its bounds give the next hexagon, and every move changes v − u by 0 or ±3,
+giving the next strip. Conversely, consider a point in the next hexagon and strip. Both the moves
+and translation preserve Γ. If |v − u| ≤ 3n, a point in the old hexagon is retained; for a point
+outside it use the witness table. On its diagonal boundaries the expanded coordinate bounds give
+|v − u| ≤ n + 2 < 3n (reﬂect for the upper boundary). Congruence then gives |v − u| ≤ 3n − 3,
+so both witnesses stay in the old strip. On u = −1 the witnesses decrease or preserve the positive
+diﬀerence v − u; on u = L + 1 they increase or preserve its negative value. The v boundaries follow
+by swapping coordinates. These changes cannot cross the opposite strip boundary, since n ≥ 2.
+    The remaining possibility, by congruence, is |v − u| = 3n + 3. For v − u = 3n + 3 use the
+two moves (1, −2), (2, −1). Their diﬀerences are 3n, and the bounds −1 ≤ u, v ≤ L + 1 put their
+coordinates in [0, L]. Moreover 3n + 1 ≤ u + v ≤ 2L − 3n − 1, so their sums u + v − 1, u + v + 1 belong
+to [n + 1, 2L − n − 1]. Thus both are old occupied sites. The negative case follows by swapping
+coordinates. This proves the induction.
+    If n ≥ m − 3, then L ≤ 3n + 2; since v − u is divisible by 3, the square already implies the
+strip. If instead 2 ≤ n < m − 3, the point (0, 3n + 3) lies in Hn+1,L ∩ Γ but not the strip. Thus the
+threshold is exact.
+
+
+4    Counting and consequences
+Let C(n) count nonnegative integer pairs (u, v) ∈ N2 with u + v ≤ n and u ≡ v (mod 3). In the
+square 0 ≤ u, v ≤ L the congruence condition gives
+                                             2 ⌊
+                                             ∑        ⌋
+                                                 L+3−r 2
+                                      QL =                      .
+                                             r=0
+                                                        3
+
+When the strip is redundant, the two excluded corners in (6) each contain C(n) points: the upper
+corner is carried to the lower one by (u, v) 7→ (L − u, L − v). They are disjoint because n < L.
+Hence the strongest common count is
+
+                   sm (n) = Qm−1+2n − 2C(n)            (m ≥ 2, n ≥ max(2, m − 3)).                 (7)
+
+For completeness the antidiagonal counts, and their sums, are
+
+                         n                        3k          3k + 1        3k + 2
+           |{u + v = n, u ≡ v     (mod 3)}|      k+1            k            k+1
+                       2C(n)                3k 2 + 3k + 2 3k 2 + 5k + 2 3k 2 + 7k + 4.
+
+
+                                                   4
+Indeed the ﬁrst row enumerates u in the required residue class modulo 3. Summing successive triples
+gives the second row, starting with C(0) = 1. Substitution in (7) gives (1)–(4). For example, at
+m = 2 the three residue classes give 9k 2 + 5k, 9k 2 + 11k + 4, and 9k 2 + 17k + 8. Increasing L by
+3 increases every square residue count by 1; thus QL+3 − QL = 2(L + 1) + 3 = 2L + 5. Taking
+L = 2n + 1 gives s5 (n) − s2 (n) = 4n + 7. The directly counted values sm (0) = m, sm (1) = 3m − 2
+give all remaining boundary cases. Together with Lemma 2, this proves Theorem 1.
+
+Corollary 5. For m ≥ 2 and n ≥ max(2, m),
+
+                                  sm+3 (n) − sm (n) = 4n + 2m + 3.
+
+For ﬁxed m, the eventual count is a quadratic quasi-polynomial of period dividing three, with leading
+coeﬃcient one. The unclipped hexagon formula for every seed length already at step two is not
+asserted in the posing sources; it fails for six seeds: the hexagon contains 30 sites but growth has
+28, omitting axial sites (1, 3) and (4, −3).
+
+Proof. Both counts have stabilized to (7); subtract and use QL+3 − QL = 2L + 5 with L =
+m − 1 + 2n. The residue formulas for QL and 2C(n) are quadratic, and their leading terms give
+sm (n) = n2 + Om (n). The two extra sites in the six-seed example have |y| = 3, so are excluded by
+(6); the step-two row table counts the remaining 28 sites.
+
+Corollary 6. Markey’s second-diﬀerence pattern in the A400701 history (revision 4, 4 October
+2026, COMMENTS) holds for every n ≥ 4:
+                                                           
+                                                           
+                                                                 n ≡ 0 (mod 3),
+                                                           2,
+                     s5 (n) − 2s5 (n − 1) + s5 (n − 2) =    4,    n ≡ 1 (mod 3),
+                                                           
+                                                           
+                                                           0,    n ≡ 2 (mod 3).
+
+Proof. For the three indices the linear diﬀerence s5 (j) − a(j) = 4j + 7 cancels. Subtracting the
+successive increments a(j) − a(j − 1) = 2j + 21j≡1 (3) gives the displayed cases.
+                                                 ∑
+Corollary 7. For 2 ≤ m ≤ 5, put Fm (z) =            n≥0 sm (n)z
+                                                                  n and P (z) = (1 − z)2 (1 − z 3 ).   Then
+Fm (z) = Nm (z)/P (z), where
+
+                              m   Nm (z)
+                              2   2 + 2z 2 + 4z 4 − 2z 5
+                              3   3 + z + 2z 2 − 3z 3 + 5z 4 − 2z 5
+                              4   4 + 2z + 2z 2 − 4z 3 + 2z 4
+                              5   5 + 3z + 2z 2 − 5z 3 + z 4 − 2z 5 + 2z 6 .
+
+In particular sm (n) = 2sm (n − 1) − sm (n − 2) + sm (n − 3) − 2sm (n − 4) + sm (n − 5) for n ≥ 7 and
+2 ≤ m ≤ 5.
+
+Proof. For m = 2, (1) gives s2 (n) − s2 (n − 1) = 2n + 2 1n≡1 (3) for n ≥ 2, with the exceptional ﬁrst
+increment 2. For m = 3, 4, 5 the formulas give a linear function plus a periodic function for the
+ﬁrst diﬀerences when both indices are at least 2. Subtracting such diﬀerences three steps apart is
+constant, and taking one more diﬀerence gives zero. Equivalently P (z)Fm (z) has no coeﬃcients past
+degree 6. Multiplying its ﬁrst seven coeﬃcients, using Theorem 1, gives the displayed numerators.
+Since P (z) = 1 − 2z + z 2 − z 3 + 2z 4 − z 5 , coeﬃcient comparison gives the recurrence.
+
+
+
+                                                   5
+    The numerators for m = 3, 4, 5 agree with the generating functions already recorded in the
+corresponding OEIS entries [2, 3, 4]; the shape argument supplies their geometric justiﬁcation. If
+b(j) is the sequence speciﬁed by Barker’s generating function in A264788, then
+                 ∑                                                  2(1 + z 2 − z 3 + z 4 + z 5 )
+                       b(j)z j = 2 + 2z 2 + z(1 − z)F2 (z) =                                      .   (8)
+                 j≥0
+                                                                        (1 − z)(1 − z 3 )
+
+This follows by substituting N2 /P and simplifying, and equals Barker’s recorded expression because
+(1−z)(1−z 3 ) = (1−z)2 (1+z +z 2 ). Therefore a(n)−a(n−1) = b(n+1) for n ≥ 2. The phrase “ﬁrst
+diﬀerences” in the A374338 cross-reference requires this indexing qualiﬁcation: a(3) − a(2) = 6,
+whereas b(3) = 4. Equation (8) is a numerical generating-function identity; the distinct wording of
+the geometric construction of A264788 is not identiﬁed with the growth rule here.
+
+Corollary 8. Let c(j) be the coeﬃcients of Barker’s recorded petal series [10, FORMULA, 13
+December 2015], namely
+                                   ∑                 z(1 + 5z + 6z 2 + 11z 3 − 5z 4 )
+                          C(z) =         c(j)z j =                                    .
+                                   j≥0
+                                                           (1 − z)2 (1 − z 3 )
+
+Then c(n + 3) = 3s5 (n) − 2 for every n ≥ 2. Also c(j) − 2c(j − 1) + c(j − 2) equals 6, 12, 0 for
+j ≡ 0, 1, 2 (mod 3), respectively, for all j ≥ 3.
+
+Proof. Substituting the numerator N5 of Corollary 7 gives
+                                                                    (                   )
+                                                                                   2
+                                           2     3
+                         C(z) = z + 7z + 6z + 6z + z      4     3
+                                                                        3F5 (z) −     .
+                                                                                  1−z
+
+The polynomial has degree four, proving the ﬁrst assertion. For the second, multiply C(z) by
+(1 − z)2 and compare the coeﬃcients of (z + 5z 2 + 6z 3 + 11z 4 − 5z 5 )/(1 − z 3 ) from index three
+onward.
+
+    This proves the series form of Pfoertner’s empirical observation in the A400701 discussion of
+4 October 2026, 18:38 EDT [5], and the series form of the cyclic second diﬀerences noted by
+Ngaokrajang [10, COMMENTS]. Here c is deﬁned by Barker’s displayed series; identifying that
+series independently with geometric petal counts would require a separate petal-counting argument.
+
+
+
+
+                                                         6
+5     Coverage and veriﬁcation
+Source item                             Coverage
+A374338, three conjectured formulas     Proved for every n ≥ 1 and every distinct starting pair.
+A400699, A400700, FORMULA               Recorded three- and four-seed counts proved for all n ≥ 0.
+A400701, FORMULA                        Five-seed formula and conjectured diﬀerence relation proved for
+                                        n ≥ 2; both initial terms counted separately.
+A400701, revision 4 COMMENTS            Proved: Markey’s observed periodic second diﬀerences, for all
+                                        n ≥ 4 (Corollary 6).
+A400701, 4 October discussion           Pfoertner’s petal relation proved for the coeﬃcients of Barker’s
+                                        cited series; independent geometric petal enumeration is not cov-
+                                        ered (Corollary 8).
+A264788, FORMULA and cross-reference    Barker’s expression cited; shifted diﬀerence identity proved in
+                                        (8).
+A374337, A374339 [7]                    Region and curved-edge counts are not determined here. Their
+                                        Euler relation alone does not separate the two counts.
+A338097, A008458 [8, 9]                 Respectively a diﬀerent exactly-two update and a distance-shell
+                                        coordination sequence; neither count is asserted equal to s2 (n).
+A265676 [10]                            Prior formula cited (Barker, 2015); its coeﬃcient second diﬀer-
+                                        ences and ﬁve-seed relation proved. Geometric petal counts are
+                                        not covered.
+A136289 [14]                            Prior proof cited (Neder, 2018) for its periodic diagram; its
+                                        noncollinear-seed, new-addition problem is not reproved here.
+Arbitrary collinear seed lengths        Not posed; proved: strip-clipped shape, sharp eventual hexagon
+                                        threshold, and width-three count relation (Theorem 4, Corol-
+                                        lary 5).
+A359569, A371373, A371254 [11]          Variable radii or regular-polygon arc constructions have diﬀerent
+                                        initial data or geometry; their questions are not covered.
+A400975, A400002, A400977 [12]          Exactly-two or adjacent-pair update variants are not covered.
+
+   The written proof covers every collinear seed length. The following pinned Lean declarations
+specify the formal scope for the two- and ﬁve-seed cases:
+    • ShannonFixedRadiusCircleVertices.lean: ShannonA374338.result proves all three for-
+      mulas for arbitrary distinct Euclidean starting points. The ﬁnite-shape count diﬀerence is
+      proved by count_difference in HexShapeCounts.
+    • TriangularTwoNeighborGrowth.lean: AxialGrowth.exact_shape gives the shape for m =
+      2, 5 and n ≥ 2; CircleGrowth.intersection_lattice gives the Euclidean-to-lattice step.
+    • MarkeyFiveSiteGrowthDifference.lean: MarkeyA400701.result proves the ﬁve-seed lat-
+      tice count equals the two-point circle count plus 4n + 7 for n > 1.
+The arbitrary-seed extension, three- and four-seed statements, periodic diﬀerences and generating-
+function consequences are written proofs above; the linked declarations have the narrower scopes
+just speciﬁed. The accompanying verify.py checks ﬁnite growth states, boundary witnesses, and
+exact-integer coeﬃcient identities; its ranges and results are given in verification.json.
+
+
+References
+ [1] S. R. Shannon, OEIS A374338, Fixed-radius circle vertices, 5 July 2024; revision 21, 10 Novem-
+     ber 2026, NAME, DATA, FORMULA and CROSSREFS. https://oeis.org/A374338. Origi-
+     nal conjectured formulas: revision 4 in https://oeis.org/history?seq=A374338&start=10.
+
+                                                 7
+ [2] A. Markey, OEIS A400699, Three adjacent collinear seeds, 3 October 2026; revision 38, 3
+     November 2026, FORMULA. Generating function credited there to S. A. Irvine, 9 October
+     2026. https://oeis.org/A400699.
+
+ [3] A. Markey, OEIS A400700, Four adjacent collinear seeds, 3 October 2026; revision 35, 3
+     November 2026, FORMULA. Generating function credited there to S. A. Irvine, 9 October
+     2026. https://oeis.org/A400700.
+
+ [4] A. Markey, OEIS A400701, Five adjacent collinear seeds, 3 October 2026; revision 31, 25
+     October 2026, FORMULA. Generating function credited there to S. A. Irvine, 19 October
+     2026. https://oeis.org/A400701.
+
+ [5] A. Markey and H. Pfoertner, OEIS A400701 edit history, 4–5 October 2026, revisions 4 and
+     8–11 and accompanying discussion. https://oeis.org/history?seq=A400701&start=20.
+
+ [6] K. Ngaokrajang, OEIS A264788, Circle additions, 25 November 2015; revision 20, 16 February
+     2025, FORMULA. Generating function credited there to C. Barker, 10 December 2015. https:
+     //oeis.org/A264788.
+
+ [7] S. R. Shannon, OEIS A374337 and A374339, Regions and curved edges in the circle construc-
+     tion, 5 July 2024. https://oeis.org/A374337; https://oeis.org/A374339.
+
+ [8] R. Sigrist, OEIS A338097, Exactly-two-neighbor growth, 10 October 2020, NAME. https:
+     //oeis.org/A338097.
+
+ [9] N. J. A. Sloane, OEIS A008458, Coordination sequence for the triangular lattice, NAME.
+     https://oeis.org/A008458.
+
+[10] K. Ngaokrajang, OEIS A265676, Flower-of-Life petals, 13 December 2015, COMMENT and
+     FORMULA. Recurrence and generating function credited there to C. Barker, 13 December
+     2015. https://oeis.org/A265676.
+
+[11] S. R. Shannon, OEIS A359569 (6 January 2023), A371373 (20 March 2024), and A371254 (16
+     March 2024), NAME and COMMENTS. https://oeis.org/A359569; https://oeis.org/
+     A371373; https://oeis.org/A371254.
+
+[12] A. Markey, OEIS A400975 and A400002 (11 October 2026), and A400977 (18 October
+     2026), NAME and COMMENTS. https://oeis.org/A400975; https://oeis.org/A400002;
+     https://oeis.org/A400977.
+
+[13] P. Xausa, OEIS A400699 edit history, revision 28, 10 October 2026, 14:25 EDT, FORMULA
+     and discussion: correction of the zero-index case. https://oeis.org/history?seq=A400699&
+     start=10.
+
+[14] C. Mallows, OEIS A136289, 13 April 2008; C. Neder, COMMENTS, 22 June 2018, periodic-
+     triangle argument for the recorded formulas. https://oeis.org/A136289.
+
+Copyright © 2026 Haobo Ma and Wenlin Zhang. Licensed under Creative Commons Attribution 4.0 Inter-
+national (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/.
+
+
+
+
+                                                8
+
